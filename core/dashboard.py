@@ -9,7 +9,6 @@ Sürekli açık kalan, tüm sistemi yönettiğin terminal arayüzü.
   • Model değiştirme
   • Geçmiş araştırmalara göz atma
   • Rapor kaydetme/görüntüleme
-  • Faz filtreleme
   • Klavye kısayolları ile tam kontrol
 
 Kullanım:
@@ -25,7 +24,6 @@ Kısayollar:
     s           — rapor kaydet
     h           — geçmiş araştırmalar
     /           — ara
-    f           — filtrele
     q           — çıkış
     Esc         — geri
 """
@@ -506,9 +504,6 @@ class Dashboard:
                             self.toggle_history()
                         elif key == 'm':
                             self.toggle_model()
-                        elif key == 'f':
-                            from core.dashboard import Dashboard as D
-                            D.cycle_filter(self)
                         elif key == 's':
                             self.set_message("Report saved to bdeep-research-report.json")
                         elif key == '\x03':  # Ctrl+C
