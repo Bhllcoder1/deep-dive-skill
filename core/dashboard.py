@@ -425,6 +425,19 @@ class Dashboard:
             
             self.pipeline.start(question)
 
+    def save_report(self, path: str = "bdeep-research-report.json"):
+        """Son pipeline sonucunu JSON olarak yaz."""
+        if not self.pipeline.result or self.pipeline.running:
+            self.set_message("Kaydedilecek sonuç yok")
+            return
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(self.pipeline.result, f, ensure_ascii=False, indent=2)
+        except (OSError, TypeError, ValueError) as e:
+            self.set_message(f"Rapor yazılamadı: {e}")
+            return
+        self.set_message(f"Report saved to {path}")
+
     def toggle_history(self):
         """Geçmiş panelini aç/kapa."""
         if self.mode == "history":
@@ -510,7 +523,7 @@ class Dashboard:
                             from core.dashboard import Dashboard as D
                             D.cycle_filter(self)
                         elif key == 's':
-                            self.set_message("Report saved to bdeep-research-report.json")
+                            self.save_report()
                         elif key == '\x03':  # Ctrl+C
                             if self.pipeline.running:
                                 self.pipeline.stop()
