@@ -179,6 +179,8 @@ class Dashboard:
         self.mode = "main"  # main, history, model_select, help
         self.selected_idx = 0
         self.filter_mode = None
+        self._last_question = ""
+        self._saved = False
         self.message = ""
         self.message_time = 0
         
@@ -386,7 +388,7 @@ class Dashboard:
             lines.append(f"  {C.GRAY}{summary}{C.END}")
             lines.append(f"  {C.GREEN}{findings} findings{C.END} · {C.RED}{refuted} refuted{C.END}")
             # History'e ekle
-            if not hasattr(self, '_saved'):
+            if not self._saved:
                 self.history.add(self._last_question or "?", r)
                 self._saved = True
         
@@ -412,9 +414,10 @@ class Dashboard:
         question = self._question_input.strip()
         self._input_mode = False
         self._question_input = ""
-        self._last_question = question
         
         if question:
+            self._last_question = question
+            self._saved = False
             self.set_message(f"Starting research: {question[:40]}...")
             # Fazları sıfırla
             for p in self.phases:
