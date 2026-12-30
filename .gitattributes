@@ -1,0 +1,2 @@
+# Kabuk betikleri Windows klonlarinda da LF kalmali; CRLF bash ve WSL'de calismaz.
+*.sh text eol=lf
